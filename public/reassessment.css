@@ -1,0 +1,82 @@
+.container {
+    max-width: var(--page-max);
+}
+
+.reassign-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.form-group select,
+.form-group input {
+    width: 100%;
+}
+
+.field-hint {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.submit-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-width: 220px;
+}
+
+.message {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    min-height: 52px;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.72);
+    color: var(--text-main);
+}
+
+.message.success {
+    background: rgba(236, 253, 245, 0.96);
+    border-color: rgba(16, 185, 129, 0.25);
+    color: #065f46;
+}
+
+.message.error {
+    background: rgba(254, 242, 242, 0.96);
+    border-color: rgba(239, 68, 68, 0.25);
+    color: #991b1b;
+}
+
+.table-wrapper {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+#historyTable tbody tr:nth-child(even) {
+    background: rgba(248, 250, 252, 0.9);
+}
+
+@media (max-width: 720px) {
+    .reassign-form {
+        grid-template-columns: 1fr;
+    }
+
+    .submit-btn {
+        width: 100%;
+    }
+}

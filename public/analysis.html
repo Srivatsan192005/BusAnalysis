@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Route Analysis Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="analysis.css?v=20260408">
+    <link rel="stylesheet" href="chatbot.css?v=20260408b">
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-inner">
+            <div class="header-text">
+                <p class="eyebrow">Bus Analytics</p>
+                <h1>Government Bus Route Analytics</h1>
+                <p class="subtitle">Real-time performance and insight planning for the entire fleet.</p>
+            </div>
+            <nav class="nav-links">
+                <a href="analysis.html" class="nav-link active">Analysis</a>
+                <a href="time-analysis.html" class="nav-link">Time Analysis</a>
+                <a href="reassessment.html" class="nav-link">Bus Reassignment</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Date Selector -->
+        <div class="date-selector-section">
+            <h2>Week-wise Bus Allocation Analysis</h2>
+            <div class="date-controls">
+                <label for="weekSelect">Select Week:</label>
+                <select id="weekSelect">
+                </select>
+                <button id="analyzeBtn">Analyze</button>
+            </div>
+        </div>
+
+
+        <!-- Week Analysis Results -->
+        <div id="weekAnalysisSection" class="section" style="display:none;">
+            <h2>Weekly Bus Allocation Recommendations</h2>
+            <div id="weekAnalysisResults"></div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalRoutes">0</div>
+                <div class="stat-label">Total Routes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalBuses">0</div>
+                <div class="stat-label">Active Buses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalTickets">0</div>
+                <div class="stat-label">Total Tickets Sold</div>
+            </div>
+        </div>
+
+        <!-- Holiday Rush Analysis -->
+        <div class="section holiday-module" id="holidayModule">
+            <div class="holiday-head">
+                <div class="holiday-title">
+                    <p class="eyebrow">Holiday Rush</p>
+                    <h2>Holiday Rush Analysis</h2>
+                    <p class="holiday-sub">Track pre-holiday to post-holiday demand swings and staffing moves.</p>
+                </div>
+                <div class="holiday-controls">
+                    <label for="holidaySelect">Select Holiday</label>
+                    <div class="holiday-control-row">
+                        <select id="holidaySelect"></select>
+                        <button id="holidayAnalyzeBtn" type="button">Analyze</button>
+                    </div>
+                    <span class="holiday-meta" id="holidayMeta">Waiting for holiday data.</span>
+                </div>
+            </div>
+
+            <div class="holiday-kpis">
+                <article class="holiday-kpi">
+                    <h3>Top Busy Route</h3>
+                    <div class="holiday-kpi-value" id="holidayTopRoute">--</div>
+                    <div class="holiday-kpi-sub" id="holidayTopRouteMeta">Holiday demand leader</div>
+                </article>
+                <article class="holiday-kpi">
+                    <h3>Growth Percent</h3>
+                    <div class="holiday-kpi-value" id="holidayGrowth">--</div>
+                    <div class="holiday-kpi-sub">Pre-holiday to holiday change</div>
+                </article>
+                <article class="holiday-kpi">
+                    <h3>Peak Booking Time</h3>
+                    <div class="holiday-kpi-value" id="holidayPeakTime">--</div>
+                    <div class="holiday-kpi-sub">Top slot across routes</div>
+                </article>
+                <article class="holiday-kpi">
+                    <h3>Suggested Action</h3>
+                    <div class="holiday-kpi-value" id="holidaySuggestedAction">--</div>
+                    <div class="holiday-kpi-sub">Capacity focus</div>
+                </article>
+            </div>
+
+            <div class="holiday-chart-grid">
+                <div class="holiday-chart">
+                    <div class="holiday-chart-head">
+                        <h3>Demand Curve</h3>
+                        <span class="chip">Days to holiday</span>
+                    </div>
+                    <div class="holiday-chart-body">
+                        <canvas id="holidayLineChart"></canvas>
+                    </div>
+                </div>
+                <div class="holiday-chart">
+                    <div class="holiday-chart-head">
+                        <h3>Route Load Comparison</h3>
+                        <span class="chip">Holiday vs pre-holiday</span>
+                    </div>
+                    <div class="holiday-chart-body">
+                        <canvas id="holidayBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="holiday-heatmap">
+                <div class="holiday-chart-head">
+                    <div>
+                        <h3>Route vs Time Slot Heatmap</h3>
+                        <p class="holiday-sub">Color shows demand intensity for the holiday window.</p>
+                    </div>
+                    <div class="heatmap-legend">
+                        <span class="heat-label low">Low</span>
+                        <span class="heat-label medium">Medium</span>
+                        <span class="heat-label high">High</span>
+                    </div>
+                </div>
+                <div class="heatmap-grid" id="holidayHeatmap"></div>
+            </div>
+
+            <div class="holiday-panels">
+                <div class="holiday-panel">
+                    <div class="holiday-panel-head">
+                        <h3>Smart Insights</h3>
+                        <p class="holiday-sub">Behavior patterns from the holiday timeline.</p>
+                    </div>
+                    <div id="holidayInsightsList" class="panel-list"></div>
+                </div>
+                <div class="holiday-panel">
+                    <div class="holiday-panel-head">
+                        <h3>Recommendations</h3>
+                        <p class="holiday-sub">Suggested actions for bus allocation.</p>
+                    </div>
+                    <div id="holidayRecommendationsList" class="panel-list"></div>
+                </div>
+                <div class="holiday-panel">
+                    <div class="holiday-panel-head">
+                        <h3>Rush Alerts</h3>
+                        <p class="holiday-sub">High demand triggers across routes.</p>
+                    </div>
+                    <div id="holidayAlertsList" class="panel-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Route Analysis Table -->
+        <div class="section">
+            <h2>Bus Fleet Information</h2>
+            <div class="table-wrapper">
+                <table id="routeTable">
+                    <thead>
+                        <tr>
+                            <th>Route</th>
+                            <th>Bus Capacity</th>
+                            <th>Number of Buses</th>
+                            <th>Total Capacity</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="chatbot" data-open="false">
+        <button class="chat-toggle" id="chatToggle" type="button">
+            <span class="chat-toggle-title">AiBot</span>
+            <span class="chat-toggle-sub">Ask about routes</span>
+        </button>
+        <section class="chat-panel" id="chatPanel" aria-label="AiBot chat">
+            <div class="chat-head">
+                <div>
+                    <h3>AiBot</h3>
+                    <p>Answers only from current bus data.</p>
+                </div>
+                <button class="chat-close" id="chatClose" type="button">Close</button>
+            </div>
+            <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+            <form class="chat-form" id="chatForm">
+                <label class="sr-only" for="chatInput">Message</label>
+                <textarea id="chatInput" rows="2" placeholder="Ask about demand, routes, or capacity"></textarea>
+                <button type="submit" id="chatSend">Send</button>
+            </form>
+        </section>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="analysis.js?v=20260408"></script>
+<script src="chatbot.js?v=20260408" defer></script>
+</body>
+</html>

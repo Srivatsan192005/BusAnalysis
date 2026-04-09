@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time-Based Route Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="time-analysis.css?v=20260408">
+    <link rel="stylesheet" href="chatbot.css?v=20260408b">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <div>
+                <p class="eyebrow">Bus Analytics</p>
+                <h1>Time-Based Route Analysis</h1>
+                <p class="subhead">Track demand by time slot, detect peak hours, and align capacity with commuter flow.</p>
+            </div>
+            <nav class="nav-links">
+                <a href="analysis.html" class="nav-link">Analysis</a>
+                <a href="time-analysis.html" class="nav-link active">Time Analysis</a>
+                <a href="reassessment.html" class="nav-link">Bus Reassignment</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="filters-card reveal" style="--delay: 0.1s">
+            <div class="filters-head">
+                <div>
+                    <h2>Filters</h2>
+                    <p>Slice performance by route, date, and time slot for focused insights.</p>
+                </div>
+                <div class="filters-meta" id="filtersMeta">Latest data: --</div>
+            </div>
+            <div class="filters-grid">
+                <label class="filter">
+                    <span>Route</span>
+                    <select id="routeFilter">
+                        <option value="">All routes</option>
+                    </select>
+                </label>
+                <label class="filter">
+                    <span>Date</span>
+                    <input type="date" id="dateFilter">
+                </label>
+                <label class="filter">
+                    <span>Time Slot</span>
+                    <select id="timeSlotFilter">
+                        <option value="">All time slots</option>
+                        <option value="4-7 AM">4-7 AM</option>
+                        <option value="7-11 AM">7-11 AM</option>
+                        <option value="11-3 PM">11-3 PM</option>
+                        <option value="3-6 PM">3-6 PM</option>
+                        <option value="6-12 PM">6-12 PM</option>
+                    </select>
+                </label>
+                <div class="filter actions">
+                    <button id="applyFilters">Apply Filters</button>
+                    <button id="resetFilters" class="ghost">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="kpi-grid">
+            <article class="kpi-card reveal" style="--delay: 0.2s">
+                <h4>Total Tickets Today</h4>
+                <div class="kpi-value" id="kpiTickets">0</div>
+                <div class="kpi-sub" id="kpiDate">Latest: --</div>
+            </article>
+            <article class="kpi-card reveal" style="--delay: 0.25s">
+                <h4>Peak Time Slot</h4>
+                <div class="kpi-value" id="kpiPeakSlot">--</div>
+                <div class="kpi-sub">Highest demand window</div>
+            </article>
+            <article class="kpi-card reveal" style="--delay: 0.3s">
+                <h4>Most Crowded Route</h4>
+                <div class="kpi-value" id="kpiCrowded">--</div>
+                <div class="kpi-sub" id="kpiCrowdedMeta">Load: --</div>
+            </article>
+        </section>
+
+        <section class="grid-2">
+            <div class="panel reveal" style="--delay: 0.35s">
+                <div class="panel-head">
+                    <div>
+                        <h3>Time Slot Analysis</h3>
+                        <p class="panel-sub">Table view (charts removed for performance).</p>
+                    </div>
+                    <span class="chip">Tickets sold</span>
+                </div>
+                <div class="table-wrapper">
+                    <table id="timeSlotTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time Slot</th>
+                                <th>Tickets Sold</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel heatmap-panel reveal" style="--delay: 0.43s">
+            <div class="panel-head">
+                <div>
+                    <h3>Slot Heatmap</h3>
+                    <p class="panel-sub">Route vs time slot demand intensity for the selected filters.</p>
+                </div>
+                <div class="heatmap-legend">
+                    <span class="heat-label low">Low</span>
+                    <span class="heat-label medium">Medium</span>
+                    <span class="heat-label high">High</span>
+                </div>
+            </div>
+            <div id="timeSlotHeatmap" class="heatmap-grid"></div>
+        </section>
+
+        <section class="grid-2">
+            <div class="panel reveal" style="--delay: 0.45s">
+                <div class="panel-head">
+                    <div>
+                        <h3>Capacity vs Demand</h3>
+                        <p class="panel-sub">Load is calculated as tickets sold divided by total capacity.</p>
+                    </div>
+                    <div class="legend">
+                        <span class="legend-item low">Low</span>
+                        <span class="legend-item medium">Medium</span>
+                        <span class="legend-item high">High</span>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="capacityTable">
+                        <thead>
+                            <tr>
+                                <th>Route</th>
+                                <th>Capacity</th>
+                                <th>Tickets</th>
+                                <th>Load</th>
+                                <th>Peak Time</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="panel reveal" style="--delay: 0.5s">
+                <div class="panel-head">
+                    <div>
+                        <h3>Strategic Bus Allocation</h3>
+                        <p class="panel-sub" id="busPlanSub">Recommended buses per route and time slot.</p>
+                    </div>
+                    <span class="chip">Reassignment plan</span>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="timeSlotPieChart"></canvas>
+                </div>
+                <div class="table-wrapper">
+                    <table id="busPlanTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Route</th>
+                                <th>Time Slot</th>
+                                <th>Tickets</th>
+                                <th>Recommended Buses</th>
+                                <th>Current Buses</th>
+                                <th>Change</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel suggestions-panel reveal" style="--delay: 0.55s">
+            <div class="panel-head">
+                <div>
+                    <h3>Smart Suggestions</h3>
+                    <p class="panel-sub">Actionable insights based on time-slot demand patterns.</p>
+                </div>
+            </div>
+            <div id="suggestionsList" class="suggestions-list"></div>
+        </section>
+    </main>
+
+    <div class="chatbot" data-open="false">
+        <button class="chat-toggle" id="chatToggle" type="button">
+            <span class="chat-toggle-title">AiBot</span>
+            <span class="chat-toggle-sub">Ask about routes</span>
+        </button>
+        <section class="chat-panel" id="chatPanel" aria-label="AiBot chat">
+            <div class="chat-head">
+                <div>
+                    <h3>AiBot</h3>
+                    <p>Answers only from current bus data.</p>
+                </div>
+                <button class="chat-close" id="chatClose" type="button">Close</button>
+            </div>
+            <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+            <form class="chat-form" id="chatForm">
+                <label class="sr-only" for="chatInput">Message</label>
+                <textarea id="chatInput" rows="2" placeholder="Ask about demand, routes, or capacity"></textarea>
+                <button type="submit" id="chatSend">Send</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="time-analysis.js?v=20260408"></script>
+    <script src="chatbot.js?v=20260408" defer></script>
+</body>
+</html>

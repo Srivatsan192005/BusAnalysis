@@ -1,0 +1,200 @@
+:root {
+    --chat-accent: var(--primary, var(--accent, #0f766e));
+    --chat-accent-2: var(--accent, var(--accent-2, #1d4ed8));
+    --chat-ink: var(--text-main, var(--ink, #0b1f2a));
+    --chat-muted: var(--text-muted, var(--ink-muted, #52606d));
+    --chat-surface: var(--surface, rgba(255, 255, 255, 0.96));
+    --chat-surface-strong: var(--surface-strong, #ffffff);
+    --chat-shadow: var(--shadow-md, 0 18px 40px rgba(11, 31, 42, 0.2));
+}
+
+.chatbot {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+    padding: 0;
+    margin: 0;
+    font-family: "Sora", "Segoe UI", sans-serif;
+}
+
+.chat-toggle {
+    display: grid;
+    gap: 0.15rem;
+    border: none;
+    cursor: pointer;
+    border-radius: 999px;
+    padding: 0.45rem 0.65rem;
+    background: linear-gradient(135deg, var(--chat-accent), var(--chat-accent-2));
+    color: #fff;
+    box-shadow: var(--chat-shadow);
+    text-align: left;
+    margin: 0;
+}
+
+.chat-toggle-title {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-size: 0.8rem;
+}
+
+.chat-toggle-sub {
+    font-size: 0.6rem;
+    opacity: 0.85;
+}
+
+.chat-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.6rem);
+    width: min(420px, 92vw);
+    height: min(560px, 78vh);
+    background: var(--chat-surface);
+    border-radius: 20px;
+    border: 1px solid rgba(15, 118, 110, 0.2);
+    box-shadow: var(--chat-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: bottom right;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.chatbot[data-open="false"] .chat-panel {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    pointer-events: none;
+}
+
+.chat-head {
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.18), rgba(29, 78, 216, 0.12));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.chat-head h3 {
+    font-family: "Space Grotesk", "Sora", sans-serif;
+    font-size: 1.1rem;
+}
+
+.chat-head p {
+    font-size: 0.85rem;
+    color: var(--chat-muted);
+}
+
+.chat-close {
+    border: none;
+    background: var(--chat-surface-strong);
+    color: var(--chat-ink);
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(11, 31, 42, 0.1);
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    background: linear-gradient(180deg, var(--chat-surface), rgba(241, 244, 242, 0.96));
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 16px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    box-shadow: 0 6px 16px rgba(11, 31, 42, 0.08);
+}
+
+.chat-message.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #0f766e, #0ea5a3);
+    color: #fff;
+    border-bottom-right-radius: 6px;
+}
+
+.chat-message.assistant {
+    align-self: flex-start;
+    background: var(--chat-surface-strong);
+    color: var(--chat-ink);
+    border: 1px solid rgba(15, 118, 110, 0.12);
+    border-bottom-left-radius: 6px;
+}
+
+.chat-message.system {
+    align-self: center;
+    background: rgba(15, 118, 110, 0.08);
+    color: var(--chat-muted);
+    box-shadow: none;
+}
+
+.chat-form {
+    padding: 0.9rem;
+    border-top: 1px solid rgba(15, 118, 110, 0.12);
+    background: var(--chat-surface-strong);
+    display: grid;
+    gap: 0.6rem;
+}
+
+#chatInput {
+    resize: none;
+    border-radius: 12px;
+    border: 1px solid rgba(82, 96, 109, 0.25);
+    padding: 0.7rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    background: var(--chat-surface);
+    color: var(--chat-ink);
+}
+
+#chatSend {
+    border: none;
+    border-radius: 12px;
+    padding: 0.65rem 0.9rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--chat-accent), #0f9d8c);
+    color: #fff;
+    cursor: pointer;
+}
+
+#chatSend:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@media (max-width: 720px) {
+    .chatbot {
+        right: 16px;
+        left: auto;
+        align-items: flex-end;
+        bottom: 16px;
+    }
+
+    .chat-toggle-sub {
+        display: none;
+    }
+}
